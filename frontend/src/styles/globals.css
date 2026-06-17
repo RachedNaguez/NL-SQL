@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-0: 250 249 247;
+    --surface-1: 255 254 253;
+    --surface-2: 245 244 242;
+    --surface-3: 237 235 233;
+    --rule: 228 225 222;
+    --rule-strong: 209 206 202;
+    --body: 26 25 24;
+    --body-secondary: 87 82 78;
+    --body-tertiary: 156 150 144;
+    --body-inverse: 250 249 247;
+    --accent: 180 83 9;
+    --accent-muted: 254 243 199;
+    --code-bg: 26 25 24;
+    --code-fg: 231 229 228;
+  }
+
+  .dark {
+    --surface-0: 17 17 19;
+    --surface-1: 24 24 27;
+    --surface-2: 32 32 36;
+    --surface-3: 42 42 47;
+    --rule: 44 44 49;
+    --rule-strong: 62 62 68;
+    --body: 232 230 228;
+    --body-secondary: 166 160 154;
+    --body-tertiary: 108 103 98;
+    --body-inverse: 17 17 19;
+    --accent: 251 191 36;
+    --accent-muted: 69 26 3;
+    --code-bg: 12 12 14;
+    --code-fg: 214 211 209;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv01", "cv02", "ss01";
+  }
+
+  ::selection {
+    background: rgb(var(--accent));
+    color: rgb(var(--body-inverse));
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full bg-transparent border border-rule rounded-xl px-4 py-3
+      text-sm text-body placeholder-body-tertiary
+      focus:outline-none focus:border-rule-strong focus:ring-2 focus:ring-surface-3
+      transition-all duration-200;
+  }
+
+  .dark .input-field {
+    @apply focus:ring-surface-2;
+  }
+
+  .btn-primary {
+    @apply w-full flex items-center justify-center gap-2.5
+      bg-body text-body-inverse rounded-xl py-3 px-5 text-sm font-medium
+      active:scale-[0.98] shadow-glow-sm
+      disabled:opacity-30 disabled:cursor-not-allowed
+      transition-all duration-200;
+  }
+
+  .btn-primary:hover {
+    background: color-mix(in oklch, var(--body) 88%, transparent);
+  }
+
+  .btn-ghost {
+    @apply w-full flex items-center gap-2.5
+      text-body-secondary rounded-xl py-2.5 px-3.5 text-sm
+      hover:text-body hover:bg-surface-2
+      transition-all duration-200;
+  }
+
+  .icon-btn {
+    @apply p-2 rounded-xl text-body-tertiary hover:text-body hover:bg-surface-2
+      transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-surface-1 border border-rule rounded-2xl shadow-glow;
+  }
+
+  .dark .card {
+    @apply shadow-none;
+  }
+}
+
+pre code.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.hljs-keyword { color: #b45309; font-weight: 600; }
+.hljs-string { color: #15803d; }
+.hljs-number { color: #7c3aed; }
+.hljs-built_in { color: #0369a1; }
+.hljs-literal { color: #b45309; }
+.hljs-symbol { color: #7c3aed; }
+.hljs-comment { color: #a8a29e; font-style: italic; }
+
+.dark .hljs-keyword { color: #fbbf24; }
+.dark .hljs-string { color: #4ade80; }
+.dark .hljs-number { color: #c4b5fd; }
+.dark .hljs-built_in { color: #7dd3fc; }
+.dark .hljs-literal { color: #fbbf24; }
+.dark .hljs-symbol { color: #c4b5fd; }
+.dark .hljs-comment { color: #78716c; }
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #44403c;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #57534e;
+}

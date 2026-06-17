@@ -1,0 +1,7 @@
+.git/
+.gitignore
+*.md
+.env
+!.env.example
+docker-compose.override.yml
+data/
